@@ -1,0 +1,3337 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.6.32">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="albertprofe">
+<meta name="description" content="labs">
+
+<title>Lab#RE09-1: Prague Itinerary with useReducer – albertprofe wiki</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="..//images/home/favicon.ico" rel="icon">
+<script src="../site_libs/quarto-html/quarto.js"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-a8afc39207a8495d61c828f3d0362729.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-d0b846a387a2e909230dcd0fc904df5f.css" rel="prefetch" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-20e596c92f945b484c3cc2865b49d12c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark.min.css" rel="prefetch" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-sidebar floating nav-fixed slimcontent">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">albertprofe wiki</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-topics" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Topics</span>
+    </a>
+    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-topics">    
+        <li>
+    <a class="dropdown-item" href="../linux/linux-what-basics.html"><i class="bi bi-terminal" role="img">
+</i> 
+ <span class="dropdown-text">Linux OS</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../devops/devops-what-intro.html"><i class="bi bi-gear-wide-connected" role="img">
+</i> 
+ <span class="dropdown-text">DevOps</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../markup/markup-lang-intro.html"><i class="bi bi-code-slash" role="img">
+</i> 
+ <span class="dropdown-text">MarkUp</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../javase/se-what-basics.html"><i class="bi bi-cup-hot" role="img">
+</i> 
+ <span class="dropdown-text">Java SE</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../springboot/boot-what-basics.html"><i class="bi bi-box-seam" role="img">
+</i> 
+ <span class="dropdown-text">Spring Boot</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../reactjs/reactjs-what-principles.html"><i class="bi bi-lightning" role="img">
+</i> 
+ <span class="dropdown-text">React</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../scrum/scrum-what-concepts.html"><i class="bi bi-kanban" role="img">
+</i> 
+ <span class="dropdown-text">SCRUM</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learning/learning-vocab-general.html"><i class="bi bi-lightbulb" role="img">
+</i> 
+ <span class="dropdown-text">Learning</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learning/learning-listing-card-books.html"><i class="bi bi-book" role="img">
+</i> 
+ <span class="dropdown-text">Books</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-linux-os" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Linux OS</span>
+    </a>
+    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-linux-os">    
+        <li class="dropdown-header">Linux: concepts</li>
+        <li>
+    <a class="dropdown-item" href="../linux/linux-what-basics.html">
+ <span class="dropdown-text">Linux: basic concepts</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../linux/linux-what-bash.html">
+ <span class="dropdown-text">Linux: Bash</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../linux/linux-what-sudo.html">
+ <span class="dropdown-text">Linux: su and sudo</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../linux/linux-what-pipes.html">
+ <span class="dropdown-text">Linux: pipes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../linux/linux-what-fsys.html">
+ <span class="dropdown-text">Linux: File System</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../linux/linux-what-vm.html">
+ <span class="dropdown-text">Linux: Virtual Machines</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Linux: distros</li>
+        <li>
+    <a class="dropdown-item" href="../linux/linux-distros-ubuntu.html">
+ <span class="dropdown-text">Linux Distros: Ubuntu</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../linux/linux-distros-mint.html">
+ <span class="dropdown-text">Linux Distros: Mint</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../linux/linux-distros-debian.html">
+ <span class="dropdown-text">Linux Distros: Debian</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../linux/linux-distros-opensuse.html">
+ <span class="dropdown-text">Linux Distros: openSuse</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../linux/linux-distros-manjaro.html">
+ <span class="dropdown-text">Linux Distros: Manjaro</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../linux/linux-distros-redhat.html">
+ <span class="dropdown-text">Linux Distros: Red Hat Enterprise</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Linux: laboratories</li>
+        <li>
+    <a class="dropdown-item" href="../linux/lilab01-1.html">
+ <span class="dropdown-text">Linux Lab#LI01-1: Choose Linux</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../linux/lilab01-2.html">
+ <span class="dropdown-text">Linux Lab#LI01-2: Install at least three distributions</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../linux/lilab01-3.html">
+ <span class="dropdown-text">Linux Lab#LI01-3: Adjust user permissions</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../linux/lilab02-1.html">
+ <span class="dropdown-text">Linux Lab#LI02-1: Export env user with grep and pipe</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../linux/lilab03-1.html">
+ <span class="dropdown-text">Linux Lab#LI03-1: Manage users and groups</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../linux/lilab03-2.html">
+ <span class="dropdown-text">Linux Lab#LI03-2: Manage files</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../linux/lilab03-3.html">
+ <span class="dropdown-text">Linux Lab#LI03-3: Manage software</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../linux/lilab03-4.html">
+ <span class="dropdown-text">Linux Lab#LI03-4: Manage hardware</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../linux/lilab04-1.html">
+ <span class="dropdown-text">Linux Lab#LI04-1: Bash scripting, qtool</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../linux/lilab04-2.html">
+ <span class="dropdown-text">Linux Lab#LI04-2: Bash scripts as terminal tool</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../linux/lilab04-3.html">
+ <span class="dropdown-text">Linux Lab#LI04-3: Distribute the terminal app</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Linux readings</li>
+        <li>
+    <a class="dropdown-item" href="../linux/resources.html">
+ <span class="dropdown-text">Linux Resources</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-devops" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">DevOps</span>
+    </a>
+    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-devops">    
+        <li class="dropdown-header">What is DevOps</li>
+        <li>
+    <a class="dropdown-item" href="../devops/devops-what-intro.html">
+ <span class="dropdown-text">DevOps: Introduction</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../devops/devops-what-agile-microservice.html">
+ <span class="dropdown-text">DevOps: Agile and Microservices</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../devops/devops-what-infraascode.html">
+ <span class="dropdown-text">Infrastructure as code (IaC)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../devops/devops-what-immutable.html">
+ <span class="dropdown-text">Immutable Infrastructure</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../devops/devops-what-lifecycle.html">
+ <span class="dropdown-text">Software Lifecycle</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Documentation</li>
+        <li>
+    <a class="dropdown-item" href="../devops/devops-doc-quarto.html">
+ <span class="dropdown-text">How to document: Quarto and Obsidian</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Network protocols</li>
+        <li>
+    <a class="dropdown-item" href="../devops/devops-network-basics.html">
+ <span class="dropdown-text">Network: Basics</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../devops/devops-network-clientserver.html">
+ <span class="dropdown-text">Network: Client-server</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../devops/devops-network-protocols.html">
+ <span class="dropdown-text">Network Protocols</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../devops/devops-network-dns.html">
+ <span class="dropdown-text">Network: DNS</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../devops/devops-network-rest.html">
+ <span class="dropdown-text">Network: API Rest</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../devops/devops-network-grpc.html">
+ <span class="dropdown-text">Network: gRPC</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../devops/devops-network-websocket.html">
+ <span class="dropdown-text">Network: Websocket</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../devops/devops-network-smtp.html">
+ <span class="dropdown-text">Network: SMTP</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../devops/devops-network-ping.html">
+ <span class="dropdown-text">Network: Ping</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../devops/devops-network-udp.html">
+ <span class="dropdown-text">Network: UDP</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../devops/devops-network-webhook.html">
+ <span class="dropdown-text">Network: webhook</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../devops/devops-network-soap.html">
+ <span class="dropdown-text">Network: SOAP</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../devops/devops-network-graphql.html">
+ <span class="dropdown-text">Network: graphQL</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Version Control</li>
+        <li>
+    <a class="dropdown-item" href="../devops/devops-vc-git.html">
+ <span class="dropdown-text">Git</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../devops/devops-vc-github.html">
+ <span class="dropdown-text">GitHub</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../devops/devops-vc-ideagithub.html">
+ <span class="dropdown-text">Idea and GitHub 2023</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../devops/devops-vc-gitgh.html">
+ <span class="dropdown-text">Git and GitHub 2023 CLI</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">IDEs</li>
+        <li>
+    <a class="dropdown-item" href="../devops/devops-ide-visualcode.html">
+ <span class="dropdown-text">IDE: Visual Code</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../devops/devops-ide-intelljidea.html">
+ <span class="dropdown-text">IDE: IntellJIdea</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">DevOps tools</li>
+        <li>
+    <a class="dropdown-item" href="../devops/devops-tools-aws.html">
+ <span class="dropdown-text">Amazon Web Services AWS</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../devops/devops-tools-docker.html">
+ <span class="dropdown-text">Docker</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../devops/devops-tools-jenkins.html">
+ <span class="dropdown-text">Jenkins pipelines</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../devops/devops-tools-k8s.html">
+ <span class="dropdown-text">Kubernetes k8s</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../devops/devops-tools-digitalocean.html">
+ <span class="dropdown-text">Digital Ocean</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../devops/devops-tools-nagios.html">
+ <span class="dropdown-text">Nagios</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../devops/devops-tools-ansible.html">
+ <span class="dropdown-text">Ansible</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">DevOps Laboratories</li>
+        <li>
+    <a class="dropdown-item" href="../devops/devops-lab-chatapp.html">
+ <span class="dropdown-text">Lab 1: chat App</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../devops/devops-lab-springbooksintro.html">
+ <span class="dropdown-text">Lab 2: Spring Boot AWS AEB manually</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../devops/devops-lab-springbookss3.html">
+ <span class="dropdown-text">Lab 3: Spring Boot and AWS S3 publisher</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../devops/devops-lab-springbooksdocker.html">
+ <span class="dropdown-text">Lab 4: Spring Boot Docker/Jenkins</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../devops/devops-lab-k8sdigitalocean.html">
+ <span class="dropdown-text">Lab 5: k8s on Digital Ocean</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../devops/devops-lab-springawsdeploy.html">
+ <span class="dropdown-text">Lab 6: Spring Boot AWS codecommit</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">DevOps readings</li>
+        <li>
+    <a class="dropdown-item" href="../devops/resources.html">
+ <span class="dropdown-text">DevOps Resources</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-markup" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">MarkUp</span>
+    </a>
+    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-markup">    
+        <li class="dropdown-header">MarkUp Languages</li>
+        <li>
+    <a class="dropdown-item" href="../markup/markup-lang-intro.html">
+ <span class="dropdown-text">Introduction Markup</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../markup/markup-lang-html.html">
+ <span class="dropdown-text">HTML Markup</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../markup/markup-lang-md.html">
+ <span class="dropdown-text">Markdown Markup</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../markup/markup-lang-html-md.html">
+ <span class="dropdown-text">Markdown and HTML working together, good idea?</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Quarto Markdown</li>
+        <li>
+    <a class="dropdown-item" href="../markup/markup-quarto-basics.html">
+ <span class="dropdown-text">Quarto Markdown: basics</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../markup/markup-quarto-create.html">
+ <span class="dropdown-text">Quarto Markdown: creating</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../markup/markup-quarto-publish.html">
+ <span class="dropdown-text">Quarto Markdown: publishing</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../markup/markup-quarto-code.html">
+ <span class="dropdown-text">Quarto Markdown: code &amp; data</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../markup/markup-quarto-api-rest.html">
+ <span class="dropdown-text">Quarto Markdown: api rest call</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../markup/markup-quarto-api-rest-v2.html">
+ <span class="dropdown-text">Quarto Markdown: OJS Cells</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../markup/markup-quarto-cheatsheet.html">
+ <span class="dropdown-text">Quarto Markdown: cheat-sheet</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Styling: CSS</li>
+        <li>
+    <a class="dropdown-item" href="../markup/markup-css-basics.html">
+ <span class="dropdown-text">Cascade Style Sheet</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../markup/markup-css-w3css.html">
+ <span class="dropdown-text">CSS: W3.css</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">MarkUp Languages Laboratories</li>
+        <li>
+    <a class="dropdown-item" href="../markup/mulab1.html">
+ <span class="dropdown-text">Lab#MD01-1: Create and publish by Quarto</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">MarkUp Languages readings</li>
+        <li>
+    <a class="dropdown-item" href="../markup/resources.html">
+ <span class="dropdown-text">MarkUp Languages Resources</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-java-se" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Java SE</span>
+    </a>
+    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-java-se">    
+        <li class="dropdown-header">What is Java SE</li>
+        <li>
+    <a class="dropdown-item" href="../javase/se-what-basics.html">
+ <span class="dropdown-text">Java Standard Edition: Basics</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../javase/se-what-principles.html">
+ <span class="dropdown-text">Java Standard Edition: Principles</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../javase/se-what-jvm.html">
+ <span class="dropdown-text">Java Standard Edition: JVM</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../javase/se-what-moochelsinki.html">
+ <span class="dropdown-text">Java MOOC Helsinki</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../javase/se-what-moocsyllabus.html">
+ <span class="dropdown-text">Java MOOC Helsinki Syllabus</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Java Create Project</li>
+        <li>
+    <a class="dropdown-item" href="../javase/se-concepts-maven.html">
+ <span class="dropdown-text">Java SE: Maven</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../javase/se-concepts-createproject.html">
+ <span class="dropdown-text">Java SE: Create Maven Project</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../javase/se-concepts-projectgit.html">
+ <span class="dropdown-text">Java SE: Project push GitHub</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../javase/se-concepts-tdd.html">
+ <span class="dropdown-text">Java SE: JUnit and TDD</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Java Concepts</li>
+        <li>
+    <a class="dropdown-item" href="../javase/se-concepts-objects.html">
+ <span class="dropdown-text">Java SE: Class and Objects</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../javase/se-concepts-scope.html">
+ <span class="dropdown-text">Java SE: Scope</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../javase/se-concepts-static.html">
+ <span class="dropdown-text">Java SE: static modifier</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../javase/se-concepts-coupling.html">
+ <span class="dropdown-text">Java SE: Coupling and DDD</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../javase/se-concepts-package.html">
+ <span class="dropdown-text">Java SE: Packages</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../javase/se-concepts-interface.html">
+ <span class="dropdown-text">Java SE: Abstract/Interface</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../javase/se-concepts-java8.html">
+ <span class="dropdown-text">Java SE: Java 8</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Java Principles</li>
+        <li>
+    <a class="dropdown-item" href="../javase/se-principles-encapsulation.html">
+ <span class="dropdown-text">Java SE: Encapsulation</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../javase/se-principles-abstraction.html">
+ <span class="dropdown-text">Java SE: Abstraction</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../javase/se-principles-inheritance.html">
+ <span class="dropdown-text">Java SE: Inherence</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../javase/se-principles-polymorphism.html">
+ <span class="dropdown-text">Java SE: Polymorphism</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Java Design Patterns</li>
+        <li>
+    <a class="dropdown-item" href="../javase/se-pattern-uml.html">
+ <span class="dropdown-text">Java Patterns: UML</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../javase/se-pattern-intro.html">
+ <span class="dropdown-text">Java Patterns: Types</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../javase/se-pattern-singleton.html">
+ <span class="dropdown-text">Singleton</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../javase/se-pattern-factory.html">
+ <span class="dropdown-text">Factory</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../javase/se-pattern-abstractfactory.html">
+ <span class="dropdown-text">Abstract Factory</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../javase/se-pattern-builder.html">
+ <span class="dropdown-text">Builder</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../javase/se-pattern-facade.html">
+ <span class="dropdown-text">Facade</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../javase/se-pattern-bridge.html">
+ <span class="dropdown-text">Bridge</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../javase/se-pattern-decorator.html">
+ <span class="dropdown-text">Decorator</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../javase/se-pattern-composite.html">
+ <span class="dropdown-text">Composite</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../javase/se-pattern-observer.html">
+ <span class="dropdown-text">Observer</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../javase/se-pattern-strategy.html">
+ <span class="dropdown-text">Strategy</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../javase/se-pattern-state.html">
+ <span class="dropdown-text">State</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../javase/se-pattern-commander.html">
+ <span class="dropdown-text">Commander</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Java SE Laboratories</li>
+        <li>
+    <a class="dropdown-item" href="../javase/selab0-1.html">
+ <span class="dropdown-text">Lab#SE00-1: Maven Person</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../javase/selab0-2.html">
+ <span class="dropdown-text">Lab#SE00-2: Maven Clinic</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../javase/selab0-3.html">
+ <span class="dropdown-text">Lab#SE00-3: Library Model</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../javase/selab0-4.html">
+ <span class="dropdown-text">Lab#SE00-4: Abstract/Interface Human</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../javase/selab1-1.html">
+ <span class="dropdown-text">Lab#SE01-1: Maven/Gradle Person and Account</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../javase/selab1-2.html">
+ <span class="dropdown-text">Lab#SE01-2: Maven/Gradle Person and Account stored in JSON</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../javase/selab2-1.html">
+ <span class="dropdown-text">Lab#SE02-1: Movie/Review, Model</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../javase/selab2-2.html">
+ <span class="dropdown-text">Lab#SE02-2: Movie/Review, CRUD Operations</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../javase/selab2-3.html">
+ <span class="dropdown-text">Lab#SE02-3: Movie/Review, factory</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../javase/selab2-4.html">
+ <span class="dropdown-text">Lab#SE02-4: Movie/Review, interactivity and coupling</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../javase/selab2-5.html">
+ <span class="dropdown-text">Lab#SE02-5: Movie/Review, simulate interactivity by console</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../javase/selab3-1.html">
+ <span class="dropdown-text">Lab#SE03-1: Library/Book, Core-Model</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../javase/selab3-2.html">
+ <span class="dropdown-text">Lab#SE03-2: Library/Book, Sprint Zero</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../javase/selab3-3.html">
+ <span class="dropdown-text">Lab#SE03-3: Library/Book, Expand Model</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../javase/selab4-1.html">
+ <span class="dropdown-text">Lab#SE04-1: healthyFood Restaurant, Core Model</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Java SE readings</li>
+        <li>
+    <a class="dropdown-item" href="../javase/resources.html">
+ <span class="dropdown-text">Java SE Resources</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-spring" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Spring</span>
+    </a>
+    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-spring">    
+        <li class="dropdown-header">Spring Legacy</li>
+        <li>
+    <a class="dropdown-item" href="../spring/spring-basics.html">
+ <span class="dropdown-text">Spring Framework</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../spring/spring-mvc.html">
+ <span class="dropdown-text">Spring MVC</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../spring/spring-servlets.html">
+ <span class="dropdown-text">Springs Servlets</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Spring Boot Basics</li>
+        <li>
+    <a class="dropdown-item" href="../springboot/boot-what-basics.html">
+ <span class="dropdown-text">Spring Boot: fundamentals</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../springboot/boot-what-create.html">
+ <span class="dropdown-text">Spring Boot: create a Project</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../springboot/boot-what-create-th-h2.html">
+ <span class="dropdown-text">Spring Boot: H2 DB and Thymeleaf</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../springboot/boot-what-cycle.html">
+ <span class="dropdown-text">Spring Boot: cycle</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Spring Boot Concepts</li>
+        <li>
+    <a class="dropdown-item" href="../springboot/boot-concepts-injection.html">
+ <span class="dropdown-text">Spring Boot: Dependency Injection</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../springboot/boot-concepts-annotations.html">
+ <span class="dropdown-text">Spring Boot: Annotations</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../springboot/boot-concepts-controller.html">
+ <span class="dropdown-text">Spring Boot: Controller</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../springboot/boot-concepts-view.html">
+ <span class="dropdown-text">Spring Boot: View</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../springboot/boot-concepts-th.html">
+ <span class="dropdown-text">Spring Boot: Thymeleaf</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../springboot/boot-concepts-vaadin-flow.html">
+ <span class="dropdown-text">Spring Boot: Vaadin Flow</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../springboot/boot-concepts-vaadin-hilla.html">
+ <span class="dropdown-text">Spring Boot: Vaadin Hilla</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../springboot/boot-concepts-model.html">
+ <span class="dropdown-text">Spring Boot: Model</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../springboot/boot-concepts-rest.html">
+ <span class="dropdown-text">Spring Boot: Rest</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../springboot/boot-concepts-data.html">
+ <span class="dropdown-text">Spring Boot: Data &amp; DB</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../springboot/boot-concepts-jpa.html">
+ <span class="dropdown-text">Spring Boot: JPA &amp; DI</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../springboot/boot-concepts-jpa-2.html">
+ <span class="dropdown-text">Spring Boot: JPA Mappings</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../springboot/boot-concepts-jpa-3.html">
+ <span class="dropdown-text">Spring Boot: JPA Relationships</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../springboot/boot-concepts-jpa-4.html">
+ <span class="dropdown-text">Spring Boot: JPA Queries</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../springboot/boot-concepts-jpa-5.html">
+ <span class="dropdown-text">Spring Boot: JPA Inherence</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../springboot/boot-concepts-scaling.html">
+ <span class="dropdown-text">Spring Boot: Scaling</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Spring Boot Laboratories</li>
+        <li>
+    <a class="dropdown-item" href="../springboot/sblab0-1.html">
+ <span class="dropdown-text">Lab#SB00-1: Library UML</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../springboot/sblab0-2.html">
+ <span class="dropdown-text">Lab#SB00-2: CRUD User</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../springboot/sblab0-3.html">
+ <span class="dropdown-text">Lab#SB00-3: LibraryManagement</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../springboot/sblab0-4.html">
+ <span class="dropdown-text">Lab#SB00-4: API Rest</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../springboot/sblab0-5.html">
+ <span class="dropdown-text">Lab#SB00-5: Rest &amp; JPA-H2</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../springboot/sblab0-6.html">
+ <span class="dropdown-text">Lab#SB00-6: Rest &amp; MongoDB</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../springboot/sblab0-7.html">
+ <span class="dropdown-text">Lab#SB00-7: Styling</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../springboot/sblab1.html">
+ <span class="dropdown-text">Lab#SB01-1: DataBase</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../springboot/sblab2.html">
+ <span class="dropdown-text">Lab#SB02-1: <code>JPA</code> Relationships</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../springboot/sblab3.html">
+ <span class="dropdown-text">Lab#SB03-1: APIs &amp; cloud</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../springboot/sblab4.html">
+ <span class="dropdown-text">Lab#SB04-1: <code>JPA</code> Inherence</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../springboot/sblab5.html">
+ <span class="dropdown-text">Lab#SB05-1: API Rest</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../springboot/sblab6.html">
+ <span class="dropdown-text">Lab#SB06-1: <code>employeeCourse</code></span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../springboot/sblab7.html">
+ <span class="dropdown-text">Lab#SB07-1: <code>monitor Book</code></span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../springboot/sblab8-1.html">
+ <span class="dropdown-text">Lab#SB08-1: Restaurant UML</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../springboot/sblab8-2.html">
+ <span class="dropdown-text">Lab#SB08-2: Vaadin</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../springboot/sblab8-3.html">
+ <span class="dropdown-text">Lab#SB08-3: H2 and API Rest</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../springboot/sblab8-4.html">
+ <span class="dropdown-text">Lab#SB08-4: JPA</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../springboot/sblab8-5.html">
+ <span class="dropdown-text">Lab#SB08-5: Test API Rest</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../springboot/sblab9-1.html">
+ <span class="dropdown-text">Lab#SB09-1: SpringIO Conference</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Spring Boot readings</li>
+        <li>
+    <a class="dropdown-item" href="../springboot/resources.html">
+ <span class="dropdown-text">Spring Boot Resources</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-reactjs" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">ReactJS</span>
+    </a>
+    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-reactjs">    
+        <li class="dropdown-header">ReactJS: Principles</li>
+        <li>
+    <a class="dropdown-item" href="../reactjs/reactjs-what-principles.html">
+ <span class="dropdown-text">React JS: Introduction</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../reactjs/reactjs-what-render-dom.html">
+ <span class="dropdown-text">React JS: render virtual DOM</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../reactjs/reactjs-what-create.html">
+ <span class="dropdown-text">React JS: Create a React project</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../reactjs/reactjs-what-components.html">
+ <span class="dropdown-text">React JS: Components</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../reactjs/reactjs-what-jsx.html">
+ <span class="dropdown-text">React JS: JSX</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../reactjs/reactjs-what-props.html">
+ <span class="dropdown-text">React JS: properties</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../reactjs/reactjs-what-immutability.html">
+ <span class="dropdown-text">React JS: render cycle</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">HTML for React</li>
+        <li>
+    <a class="dropdown-item" href="../reactjs/reactjs-what-html.html">
+ <span class="dropdown-text">React JS: HTML basics</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../reactjs/reactjs-what-html-forms.html">
+ <span class="dropdown-text">React JS: HTML forms</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../reactjs/reactjs-what-html-events.html">
+ <span class="dropdown-text">React JS: HTML events and the DOM</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../reactjs/reactjs-what-html-jsx.html">
+ <span class="dropdown-text">React JS: from HTML to JSX</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../reactjs/reactjs-what-html-css.html">
+ <span class="dropdown-text">React JS: CSS basics</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">JavaScript: web scripting</li>
+        <li>
+    <a class="dropdown-item" href="../reactjs/reactjs-js-basics.html">
+ <span class="dropdown-text">JavaScript: basics</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../reactjs/reactjs-js-functions.html">
+ <span class="dropdown-text">JavaScript: functions</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../reactjs/reactjs-js-objects.html">
+ <span class="dropdown-text">JavaScript: objects</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../reactjs/reactjs-js-variables.html">
+ <span class="dropdown-text">JavaScript: variables</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../reactjs/reactjs-js-flux.html">
+ <span class="dropdown-text">JavaScript: flux control</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">ES6: ECMAScript 6</li>
+        <li>
+    <a class="dropdown-item" href="../reactjs/reactjs-es6-arrow.html">
+ <span class="dropdown-text">React JS ES6: arrow functions</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../reactjs/reactjs-es6-import.html">
+ <span class="dropdown-text">React JS ES6: import modules</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../reactjs/reactjs-es6-data.html">
+ <span class="dropdown-text">React JS ES6: array, data and key</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../reactjs/reactjs-es6-destructuring.html">
+ <span class="dropdown-text">React JS ES6: destructuring</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../reactjs/reactjs-es6-spread.html">
+ <span class="dropdown-text">React JS ES6: spread operator</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">ReacJS 18: Hooks</li>
+        <li>
+    <a class="dropdown-item" href="../reactjs/reactjs-hook-rules.html">
+ <span class="dropdown-text">React JS: Rules of Hooks</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../reactjs/reactjs-hook-state.html">
+ <span class="dropdown-text">ReactJS: useState</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../reactjs/reactjs-hook-reducer.html">
+ <span class="dropdown-text">React JS: useReducer</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../reactjs/reactjs-hook-ref.html">
+ <span class="dropdown-text">React JS: useRef</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../reactjs/reactjs-hook-effect.html">
+ <span class="dropdown-text">React JS: useEffect</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../reactjs/reactjs-hook-context.html">
+ <span class="dropdown-text">React JS: useContext</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../reactjs/reactjs-hook-memo.html">
+ <span class="dropdown-text">ReactJS: useMemo</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../reactjs/reactjs-hook-custom.html">
+ <span class="dropdown-text">ReactJS: custom hooks</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">ReactJS: Designing an App</li>
+        <li>
+    <a class="dropdown-item" href="../reactjs/reactjs-app-async.html">
+ <span class="dropdown-text">React JS App: async</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../reactjs/reactjs-app-events.html">
+ <span class="dropdown-text">React JS App: events</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../reactjs/reactjs-app-router.html">
+ <span class="dropdown-text">React JS App: router</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../reactjs/reactjs-app-conditional-render.html">
+ <span class="dropdown-text">React JS App: conditional render</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../reactjs/reactjs-app-styling.html">
+ <span class="dropdown-text">React JS App: styling</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">React JS: Laboratories</li>
+        <li>
+    <a class="dropdown-item" href="../reactjs/rjslab1.html">
+ <span class="dropdown-text">Lab#RE01-1: API Rest Axios</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../reactjs/rjslab2.html">
+ <span class="dropdown-text">Lab#RE02-1: Router &amp; Hooks</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../reactjs/rjslab3.html">
+ <span class="dropdown-text">Lab#RE03-1: to-do app</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../reactjs/rjslab3-2.html">
+ <span class="dropdown-text">Lab#RE03-2: HighCharts</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../reactjs/rjslab3-3.html">
+ <span class="dropdown-text">Lab#RE03-3: API Rest Mono</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../reactjs/rjslab3-4.html">
+ <span class="dropdown-text">Lab#RE03-4: API Rest Domains</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../reactjs/rjslab3-5.html">
+ <span class="dropdown-text">Lab#RE03-5: data management</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../reactjs/rjslab4.html">
+ <span class="dropdown-text">Lab#RE04-1: todo &amp; server</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../reactjs/rjslab4-2.html">
+ <span class="dropdown-text">Lab#RE04-2: Spring Boot &amp; ReactJS</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../reactjs/rjslab5-1.html">
+ <span class="dropdown-text">Lab#RE05-1: chat &amp; websockets</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../reactjs/rjslab5-2.html">
+ <span class="dropdown-text">Lab#RE05-2: chat: backend</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../reactjs/rjslab5-3.html">
+ <span class="dropdown-text">Lab#RE05-3: chat &amp; AWS</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../reactjs/rjslab5-4.html">
+ <span class="dropdown-text">Lab#RE05-4: chat: test ws AWS</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../reactjs/rjslab5-5.html">
+ <span class="dropdown-text">Lab#RE05-5: chat &amp; front</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../reactjs/rjslab5-6.html">
+ <span class="dropdown-text">Lab#RE05-6: chat &amp; ws: front</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../reactjs/rjslab6-1.html">
+ <span class="dropdown-text">Lab#RE06-1: healthyFood Restaurant</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../reactjs/rjslab6-1-PR.html">
+ <span class="dropdown-text">Lab#RE06-1-PR: create a pull request</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../reactjs/rjslab7-1.html">
+ <span class="dropdown-text">Lab#RE07-1: traffic lights simulation</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../reactjs/rjslab8-1.html">
+ <span class="dropdown-text">Lab#RE08-1: Cart Shopping Context</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../reactjs/rjslab8-2.html">
+ <span class="dropdown-text">Lab#RE08-2: Cart Shopping Context with useReducer</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../reactjs/rjslab9-1.html">
+ <span class="dropdown-text">Lab#RE09-1: Prague Itinerary with useReducer</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">React JS readings</li>
+        <li>
+    <a class="dropdown-item" href="../reactjs/resources.html">
+ <span class="dropdown-text">ReactJS Resources</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-scrum" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">SCRUM</span>
+    </a>
+    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-scrum">    
+        <li class="dropdown-header">What is SCRUM</li>
+        <li>
+    <a class="dropdown-item" href="../scrum/scrum-what-concepts.html">
+ <span class="dropdown-text">SCRUM Agile Methodology</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../scrum/scrum-what-agile-manifesto.html">
+ <span class="dropdown-text">Agile Manifesto &amp; Values</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../scrum/scrum-what-guide.html">
+ <span class="dropdown-text">SCRUM Guide</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../scrum/scrum-what-summary.html">
+ <span class="dropdown-text">SCRUM Agile Summary</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Weeks</li>
+        <li>
+    <a class="dropdown-item" href="../scrum/scrum-week1.html">
+ <span class="dropdown-text">Week 1: Meetings, Impediments and Iterations</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../scrum/scrum-week2.html">
+ <span class="dropdown-text">Week 2: User stories, Tasks and Habits</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../scrum/scrum-week3.html">
+ <span class="dropdown-text">Week 3: Delivering Value &amp; Communication</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../scrum/scrum-week4.html">
+ <span class="dropdown-text">Week 4: ScrumMaster, how it works</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../scrum/scrum-week5.html">
+ <span class="dropdown-text">Week 5: Mindset, the key to everything</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../scrum/scrum-week6.html">
+ <span class="dropdown-text">Week 6: Product Owner, how it works</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../scrum/scrum-week7.html">
+ <span class="dropdown-text">Week 7: Managing Time &amp; Mind</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../scrum/scrum-week8.html">
+ <span class="dropdown-text">Week 8: Team &amp; the Specialist</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../scrum/scrum-week9.html">
+ <span class="dropdown-text">Week 9: Albertus’ Dilemma</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../scrum/scrum-week10.html">
+ <span class="dropdown-text">Week 10: Before SCRUM</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../scrum/scrum-week11.html">
+ <span class="dropdown-text">Week 11: Team Dynamics</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../scrum/scrum-week12.html">
+ <span class="dropdown-text">Week 12: Emotions and Thoughts</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../scrum/scrum-week13.html">
+ <span class="dropdown-text">Week 13: Decision Making and Intuition</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../scrum/scrum-week14.html">
+ <span class="dropdown-text">Week 14: Beyond SCRUM</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../scrum/scrum-week15.html">
+ <span class="dropdown-text">Week 15: Balances, atmosphere and tools</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">SCRUM: Articles</li>
+        <li>
+    <a class="dropdown-item" href="../scrum/scrum-articles-metacognition.html">
+ <span class="dropdown-text">Article: Intention – Salience – Attention – Metacognition</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../scrum/scrum-articles-dellusion.html">
+ <span class="dropdown-text">Article: Delusion and the Divided Mind</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../scrum/scrum-articles-rest.html">
+ <span class="dropdown-text">Article: Rest – The Mechanics of Mindful Repose</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">SCRUM: Laboratories</li>
+        <li>
+    <a class="dropdown-item" href="../scrum/scrumlab0.html">
+ <span class="dropdown-text">SCRUM Lab#SC00: Timetable</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../scrum/scrumlab1.html">
+ <span class="dropdown-text">SCRUM Lab#SC01: Paper Airplanes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../scrum/scrumlab2.html">
+ <span class="dropdown-text">SCRUM Lab#SC02: Spaguetti Challenge</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../scrum/scrumlab3.html">
+ <span class="dropdown-text">SCRUM Lab#SC03: Books Project</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../scrum/scrumlab4.html">
+ <span class="dropdown-text">SCRUM Lab#SC04: Final Project</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../scrum/scrumlab5.html">
+ <span class="dropdown-text">SCRUM Lab#SC05: SCRUM Tests</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Resources</li>
+        <li>
+    <a class="dropdown-item" href="../scrum/resources.html">
+ <span class="dropdown-text">SCRUM Resources</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-learning" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Learning</span>
+    </a>
+    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-learning">    
+        <li class="dropdown-header">Vocabulary</li>
+        <li>
+    <a class="dropdown-item" href="../learning/learning-vocab-general.html">
+ <span class="dropdown-text">General Vocabulary</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learning/learning-vocab-scrum.html">
+ <span class="dropdown-text">SCRUM Vocabulary</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learning/learning-vocab-devops.html">
+ <span class="dropdown-text">DevOps Vocabulary</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learning/learning-vocab-java-se.html">
+ <span class="dropdown-text">Java SE Vocabulay</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learning/learning-vocab-spring-boot.html">
+ <span class="dropdown-text">Spring Boot Vocabulary</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learning/learning-vocab-data-base.html">
+ <span class="dropdown-text">DataBase Vocabulary</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learning/learning-vocab-reactjs.html">
+ <span class="dropdown-text">ReactJS Vocabulary</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learning/learning-vocab-web.html">
+ <span class="dropdown-text">Web Vocabulary</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Learning</li>
+        <li>
+    <a class="dropdown-item" href="../learning/learning-how-questions.html">
+ <span class="dropdown-text">Useful Questions</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learning/learning-how-tips.html">
+ <span class="dropdown-text">Learning: tips</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learning/learning-how-writing.html">
+ <span class="dropdown-text">Writing</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learning/learning-how-take-notes.html">
+ <span class="dropdown-text">Taking Notes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learning/learning-how-write-comments.html">
+ <span class="dropdown-text">Comments</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learning/learning-how-document.html">
+ <span class="dropdown-text">Document</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learning/learning-how-auto-evaluate.html">
+ <span class="dropdown-text">Auto-Evaluate</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Books &amp; Articles</li>
+        <li>
+    <a class="dropdown-item" href="../learning/learning-listing-table-books.html">
+ <span class="dropdown-text">Books table</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learning/learning-listing-card-books.html">
+ <span class="dropdown-text">Books cards</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learning/learning-listing-table-articles.html">
+ <span class="dropdown-text">Articles table</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../learning/learning-listing-card-articles.html">
+ <span class="dropdown-text">Articles cards</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-training" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Training</span>
+    </a>
+    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-training">    
+        <li class="dropdown-header">IFCD0021-26 Docs</li>
+        <li>
+    <a class="dropdown-item" href="../ifcd0021-26/ifcd0021-26.html">
+ <span class="dropdown-text">IFCD0021-26 Official Docs</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../ifcd0021-26/ifcd0021-backlog-sprint-26.html">
+ <span class="dropdown-text">IFCD0021-26 Sprint Backlog</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../ifcd0021-26/ifcd0021-backlog-product-26.html">
+ <span class="dropdown-text">IFCD0021-26 Product Backlog</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../ifcd0021-26/ifcd0021-deliveries-26.html">
+ <span class="dropdown-text">IFCD0021-26 Calendar &amp; Deliveries</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Archived</li>
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">IFCD044-26 Docs</li>
+        <li>
+    <a class="dropdown-item" href="../ifcd044-26/ifcd044-26.html">
+ <span class="dropdown-text">IFCD044 Docs</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../ifcd044-26/ifcd044-backlog-sprint-26.html">
+ <span class="dropdown-text">IFCD044 Sprint Backlog</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../ifcd044-26/ifcd044-backlog-product-26.html">
+ <span class="dropdown-text">IFCD044 Product Backlog</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">IFCD0210-26 Docs</li>
+        <li>
+    <a class="dropdown-item" href="../ifcd0210-26/ifcd0210-26.html">
+ <span class="dropdown-text">IFCD0210 Official Docs</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../ifcd0210-26/ifcd0210-deliveries-26.html">
+ <span class="dropdown-text">IFCD0210 Calendar &amp; Deliveries</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../ifcd0210-26/ifcd0210-backlog-sprint-26.html">
+ <span class="dropdown-text">IFCD0210 Sprint Backlog</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../ifcd0210-26/ifcd0210-backlog-product-26.html">
+ <span class="dropdown-text">IFCD0210 Product Backlog</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">IFCD0021-1-25 Docs</li>
+        <li>
+    <a class="dropdown-item" href="../ifcd0021-1-25/ifcd0021-1-25.html">
+ <span class="dropdown-text">IFCD0021-1-25 Official Docs</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../ifcd0021-1-25/ifcd0021-deliveries-1-25.html">
+ <span class="dropdown-text">IFCD0021-1-25 Calendar &amp; Deliveries</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../ifcd0021-1-25/ifcd0021-backlog-sprint-1-25.html">
+ <span class="dropdown-text">IFCD0021-1-25 Sprint Backlog</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../ifcd0021-1-25/ifcd0021-backlog-product-1-25.html">
+ <span class="dropdown-text">IFCD0021-1-25 Product Backlog</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">IFCD0210-25 Docs</li>
+        <li>
+    <a class="dropdown-item" href="../ifcd0210-25/ifcd0210-25.html">
+ <span class="dropdown-text">IFCD0210 Official Docs</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../ifcd0210-25/ifcd0210-deliveries-25.html">
+ <span class="dropdown-text">IFCD0210 Calendar &amp; Deliveries</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../ifcd0210-25/ifcd0210-backlog-sprint-25.html">
+ <span class="dropdown-text">IFCD0210 Sprint Backlog</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../ifcd0210-25/ifcd0210-backlog-product-25.html">
+ <span class="dropdown-text">IFCD0210 Product Backlog</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">IFCT116-24 Docs</li>
+        <li>
+    <a class="dropdown-item" href="../ifct116-24/ifct116-24.html">
+ <span class="dropdown-text">IFCT116 Official Docs</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../ifct116-24/ifct116-deliveries-24.html">
+ <span class="dropdown-text">IFCT116 Calendar &amp; Deliveries</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../ifct116-24/ifct116-backlog-sprint-24.html">
+ <span class="dropdown-text">IFCT116 Sprint Backlog</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../ifct116-24/ifct116-backlog-product-24.html">
+ <span class="dropdown-text">IFCT116 Product Backlog</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">IFCD0021-24 Docs</li>
+        <li>
+    <a class="dropdown-item" href="../ifcd0021-24/ifcd0021-24.html">
+ <span class="dropdown-text">IFCD0021 Official Docs</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../ifcd0021-24/ifcd0021deliveries-24.html">
+ <span class="dropdown-text">IFCD0021 Calendar &amp; Deliveries</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../ifcd0021-24/ifcd0021backlog-sprint-24.html">
+ <span class="dropdown-text">IFCD0021 Sprint Backlog</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../ifcd0021-24/ifcd0021backlog-product-24.html">
+ <span class="dropdown-text">IFCD0021 Product Backlog</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">IFCD0210-24 Docs</li>
+        <li>
+    <a class="dropdown-item" href="../ifcd0210-24/ifcd0210-24.html">
+ <span class="dropdown-text">IFCD0210 Official Docs</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../ifcd0210-24/ifcd0210deliveries-24.html">
+ <span class="dropdown-text">IFCD0210 Calendar &amp; Deliveries</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../ifcd0210-24/ifcd0210backlog-sprint-24.html">
+ <span class="dropdown-text">IFCD0210 Sprint Backlog</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../ifcd0210-24/ifcd0210backlog-product-24.html">
+ <span class="dropdown-text">IFCD0210 Product Backlog</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">IFCD044 Docs</li>
+        <li>
+    <a class="dropdown-item" href="../ifcd044/ifcd044.html">
+ <span class="dropdown-text">IFCD044 Docs</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../ifcd044/ifcd044backlog-sprint.html">
+ <span class="dropdown-text">IFCD044 Sprint Backlog</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../ifcd044/ifcd044backlog-product.html">
+ <span class="dropdown-text">IFCD044 Product Backlog</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">IFCT034PO Docs</li>
+        <li>
+    <a class="dropdown-item" href="../ifct034po/ifct034po.html">
+ <span class="dropdown-text">IFCT034PO Docs</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../ifct034po/ifct034pobacklog-sprint.html">
+ <span class="dropdown-text">IFCT034PO Sprint Backlog</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../ifct034po/ifct034pobacklog-product.html">
+ <span class="dropdown-text">IFCT034PO Product Backlog</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">IFCD0210 Docs</li>
+        <li>
+    <a class="dropdown-item" href="../ifcd0210/ifcd0210.html">
+ <span class="dropdown-text">IFCD0210 Official Docs</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../ifcd0210/ifcd0210initemail.html">
+ <span class="dropdown-text">IFCD0210 Init Mail</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../ifcd0210/ifcd0210deliveries.html">
+ <span class="dropdown-text">IFCD0210 Deliveries</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../ifcd0210/ifcd0210calendar.html">
+ <span class="dropdown-text">IFCD0210 Calendar</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../ifcd0210/ifcd0210backlog-sprint.html">
+ <span class="dropdown-text">IFCD0210 Sprint Backlog</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../ifcd0210/ifcd0210backlog-product.html">
+ <span class="dropdown-text">IFCD0210 Product Backlog</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../ifcd0210/ifcd0210backlog-projects.html">
+ <span class="dropdown-text">IFCD0210 Projects Backlog</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-about" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">About</span>
+    </a>
+    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-about">    
+        <li class="dropdown-header">About me and this site</li>
+        <li>
+    <a class="dropdown-item" href="../about/about-this-me.html">
+ <span class="dropdown-text">About me</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../about/about-this-developer.html">
+ <span class="dropdown-text">About a developer</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../about/about-this-developer-2027.html">
+ <span class="dropdown-text">The New Junior: Yesterday’s Senior, Plus AI</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../about/about-this-site.html">
+ <span class="dropdown-text">About this site</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../about/about-this-images-credit.html">
+ <span class="dropdown-text">About images credit</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="https://github.com/AlbertProfe/wiki/discussions" target="_blank"> <i class="bi bi-chat-dots" role="img">
+</i> 
+<span class="menu-text">Discussions</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../reactjs/rjslab1.html">React JS: Laboratories</a></li><li class="breadcrumb-item"><a href="../reactjs/rjslab9-1.html">Lab#RE09-1: Prague Itinerary with useReducer</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+ <span class="menu-text">ReactJS</span>
+  </li>
+        <li class="px-0"><hr class="sidebar-divider hi "></li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
+ <span class="menu-text">ReactJS: Principles</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reactjs/reactjs-what-principles.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">React JS: Introduction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reactjs/reactjs-what-render-dom.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">React JS: render virtual DOM</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reactjs/reactjs-what-create.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">React JS: Create a React project</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reactjs/reactjs-what-components.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">React JS: Components</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reactjs/reactjs-what-jsx.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">React JS: JSX</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reactjs/reactjs-what-props.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">React JS: properties</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reactjs/reactjs-what-immutability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">React JS: render cycle</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="px-0"><hr class="sidebar-divider hi "></li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false">
+ <span class="menu-text">HTML for React</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reactjs/reactjs-what-html.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">React JS: HTML basics</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reactjs/reactjs-what-html-forms.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">React JS: HTML forms</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reactjs/reactjs-what-html-events.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">React JS: HTML events and the DOM</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reactjs/reactjs-what-html-jsx.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">React JS: from HTML to JSX</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reactjs/reactjs-what-html-css.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">React JS: CSS basics</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="px-0"><hr class="sidebar-divider hi "></li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false">
+ <span class="menu-text">JavaScript: web scripting</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reactjs/reactjs-js-basics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">JavaScript: basics</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reactjs/reactjs-js-functions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">JavaScript: functions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reactjs/reactjs-js-objects.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">JavaScript: objects</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reactjs/reactjs-js-variables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">JavaScript: variables</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reactjs/reactjs-js-flux.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">JavaScript: flux control</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="px-0"><hr class="sidebar-divider hi "></li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false">
+ <span class="menu-text">ES6: ECMAScript 6</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reactjs/reactjs-es6-arrow.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">React JS ES6: arrow functions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reactjs/reactjs-es6-import.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">React JS ES6: import modules</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reactjs/reactjs-es6-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">React JS ES6: array, data and key</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reactjs/reactjs-es6-destructuring.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">React JS ES6: destructuring</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reactjs/reactjs-es6-spread.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">React JS ES6: spread operator</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="px-0"><hr class="sidebar-divider hi "></li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false">
+ <span class="menu-text">ReacJS 18: Hooks</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reactjs/reactjs-hook-rules.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">React JS: Rules of Hooks</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reactjs/reactjs-hook-state.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ReactJS: useState</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reactjs/reactjs-hook-reducer.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">React JS: useReducer</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reactjs/reactjs-hook-ref.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">React JS: useRef</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reactjs/reactjs-hook-effect.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">React JS: useEffect</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reactjs/reactjs-hook-context.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">React JS: useContext</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reactjs/reactjs-hook-memo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ReactJS: useMemo</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reactjs/reactjs-hook-custom.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ReactJS: custom hooks</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="px-0"><hr class="sidebar-divider hi "></li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false">
+ <span class="menu-text">ReactJS: Designing an App</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reactjs/reactjs-app-async.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">React JS App: async</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reactjs/reactjs-app-events.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">React JS App: events</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reactjs/reactjs-app-router.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">React JS App: router</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reactjs/reactjs-app-conditional-render.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">React JS App: conditional render</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reactjs/reactjs-app-styling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">React JS App: styling</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="px-0"><hr class="sidebar-divider hi "></li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
+ <span class="menu-text">React JS: Laboratories</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reactjs/rjslab1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lab#RE01-1: API Rest Axios</span></a>
+  </div>
+</li>
+          <li class="px-0"><hr class="sidebar-divider hi "></li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reactjs/rjslab2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lab#RE02-1: Router &amp; Hooks</span></a>
+  </div>
+</li>
+          <li class="px-0"><hr class="sidebar-divider hi "></li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reactjs/rjslab3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lab#RE03-1: to-do app</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reactjs/rjslab3-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lab#RE03-2: HighCharts</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reactjs/rjslab3-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lab#RE03-3: API Rest Mono</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reactjs/rjslab3-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lab#RE03-4: API Rest Domains</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reactjs/rjslab3-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lab#RE03-5: data management</span></a>
+  </div>
+</li>
+          <li class="px-0"><hr class="sidebar-divider hi "></li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reactjs/rjslab4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lab#RE04-1: todo &amp; server</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reactjs/rjslab4-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lab#RE04-2: Spring Boot &amp; ReactJS</span></a>
+  </div>
+</li>
+          <li class="px-0"><hr class="sidebar-divider hi "></li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reactjs/rjslab5-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lab#RE05-1: chat &amp; websockets</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reactjs/rjslab5-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lab#RE05-2: chat: backend</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reactjs/rjslab5-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lab#RE05-3: chat &amp; AWS</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reactjs/rjslab5-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lab#RE05-4: chat: test ws AWS</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reactjs/rjslab5-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lab#RE05-5: chat &amp; front</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reactjs/rjslab5-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lab#RE05-6: chat &amp; ws: front</span></a>
+  </div>
+</li>
+          <li class="px-0"><hr class="sidebar-divider hi "></li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reactjs/rjslab6-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lab#RE06-1: healthyFood Restaurant</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reactjs/rjslab6-1-PR.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lab#RE06-1-PR: create a pull request</span></a>
+  </div>
+</li>
+          <li class="px-0"><hr class="sidebar-divider hi "></li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reactjs/rjslab7-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lab#RE07-1: traffic lights simulation</span></a>
+  </div>
+</li>
+          <li class="px-0"><hr class="sidebar-divider hi "></li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reactjs/rjslab8-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lab#RE08-1: Cart Shopping Context</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reactjs/rjslab8-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lab#RE08-2: Cart Shopping Context with useReducer</span></a>
+  </div>
+</li>
+          <li class="px-0"><hr class="sidebar-divider hi "></li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reactjs/rjslab9-1.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Lab#RE09-1: Prague Itinerary with useReducer</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="px-0"><hr class="sidebar-divider hi "></li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="false">
+ <span class="menu-text">React JS readings</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reactjs/resources.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ReactJS Resources</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#what-youll-build" id="toc-what-youll-build" class="nav-link active" data-scroll-target="#what-youll-build"><span class="header-section-number">1</span> What you’ll build</a></li>
+  <li><a href="#from-usestate-to-usereducer-in-three-steps" id="toc-from-usestate-to-usereducer-in-three-steps" class="nav-link" data-scroll-target="#from-usestate-to-usereducer-in-three-steps"><span class="header-section-number">2</span> From useState to useReducer in three steps</a>
+  <ul>
+  <li><a href="#data-model-1" id="toc-data-model-1" class="nav-link" data-scroll-target="#data-model-1"><span class="header-section-number">2.1</span> Data model (1)</a></li>
+  <li><a href="#reducer-2" id="toc-reducer-2" class="nav-link" data-scroll-target="#reducer-2"><span class="header-section-number">2.2</span> Reducer (2)</a></li>
+  <li><a href="#usereducer-5" id="toc-usereducer-5" class="nav-link" data-scroll-target="#usereducer-5"><span class="header-section-number">2.3</span> useReducer (5)</a></li>
+  <li><a href="#handlers-that-dispatch-4" id="toc-handlers-that-dispatch-4" class="nav-link" data-scroll-target="#handlers-that-dispatch-4"><span class="header-section-number">2.4</span> Handlers that dispatch (4)</a></li>
+  <li><a href="#view-3" id="toc-view-3" class="nav-link" data-scroll-target="#view-3"><span class="header-section-number">2.5</span> View (3)</a></li>
+  </ul></li>
+  <li><a href="#the-child-components" id="toc-the-child-components" class="nav-link" data-scroll-target="#the-child-components"><span class="header-section-number">3</span> The child components</a>
+  <ul>
+  <li><a href="#addtask" id="toc-addtask" class="nav-link" data-scroll-target="#addtask"><span class="header-section-number">3.1</span> AddTask</a></li>
+  <li><a href="#tasklist-task-taskediting-and-taskview" id="toc-tasklist-task-taskediting-and-taskview" class="nav-link" data-scroll-target="#tasklist-task-taskediting-and-taskview"><span class="header-section-number">3.2</span> TaskList, Task, TaskEditing and TaskView</a></li>
+  </ul></li>
+  <li><a href="#data-flow" id="toc-data-flow" class="nav-link" data-scroll-target="#data-flow"><span class="header-section-number">4</span> Data flow</a></li>
+  <li><a href="#usestate-or-usereducer" id="toc-usestate-or-usereducer" class="nav-link" data-scroll-target="#usestate-or-usereducer"><span class="header-section-number">5</span> useState or useReducer?</a></li>
+  <li><a href="#exercises-proposals" id="toc-exercises-proposals" class="nav-link" data-scroll-target="#exercises-proposals"><span class="header-section-number">6</span> Exercises (proposals)</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references"><span class="header-section-number">7</span> References</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/Albertprofe/wiki/edit/master/reactjs/rjslab9-1.qmd" target="_blank" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/Albertprofe/wiki/issues/new" target="_blank" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../reactjs/rjslab1.html">React JS: Laboratories</a></li><li class="breadcrumb-item"><a href="../reactjs/rjslab9-1.html">Lab#RE09-1: Prague Itinerary with useReducer</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Lab#RE09-1: Prague Itinerary with useReducer</h1>
+<p class="subtitle lead">ReactJS labs</p>
+  <div class="quarto-categories">
+    <div class="quarto-category">reactjs</div>
+    <div class="quarto-category">lab</div>
+    <div class="quarto-category">Lab#RE09</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    labs
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>albertprofe </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">Sunday, November 29, 2026</p>
+    </div>
+  </div>
+  
+    <div>
+    <div class="quarto-title-meta-heading">Modified</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date-modified">Sunday, November 29, 2026</p>
+    </div>
+  </div>
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="labs">
+<p>📘 <strong>React JS Lab#RE09-1: Prague Itinerary with useReducer</strong></p>
+<p>In this lab we take a small to-do app, the <strong>Prague itinerary</strong>, and keep all its task logic in one <strong>reducer</strong>.</p>
+<p>The app is the final example of react.dev’s <a href="https://react.dev/learn/extracting-state-logic-into-a-reducer" class="external" target="_blank">Extracting State Logic into a Reducer</a>, with two small changes: the reducer lives in its own file, <code>TaskReducer.js</code>, and <code>Task</code> is split into <code>TaskEditing</code> and <code>TaskView</code>.</p>
+<p>Here’s an overview of what we’ll cover:</p>
+<ol type="1">
+<li><strong>The data model</strong>: an array of tasks <code>{id, text, done}</code> and a <code>nextId</code> counter.</li>
+<li><strong>The reducer</strong>: one pure function, <code>tasksReducer</code>, with three actions: <code>added</code>, <code>changed</code> and <code>deleted</code>.</li>
+<li><strong><code>useReducer</code></strong>: one line in <code>TaskApp</code> that gives us <code>tasks</code> and <code>dispatch</code>.</li>
+<li><strong>Handlers that dispatch</strong>: the event handlers no longer set state. They say <em>what happened</em>.</li>
+<li><strong>The view</strong>: <code>TaskApp</code> renders a title, <code>AddTask</code> and <code>TaskList</code>, and passes data down as props.</li>
+</ol>
+<p>By the end of this lab you’ll be able to read a component, find its reducer, and follow one click from the checkbox to the next render.</p>
+</div>
+<p><br></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../images/reactjs/prague-itinerary-app-annotated.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="App.js annotated: 1 data model, 2 reducer, 3 view, 4 handlers, 5 useReducer. On the right, the running app: 6 the <h1>, 7 AddTask, 8 TaskList."><img src="../images/reactjs/prague-itinerary-app-annotated.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" alt="App.js annotated: 1 data model, 2 reducer, 3 view, 4 handlers, 5 useReducer. On the right, the running app: 6 the <h1>, 7 AddTask, 8 TaskList."></a></p>
+</figure>
+</div>
+<figcaption>App.js annotated: 1 data model, 2 reducer, 3 view, 4 handlers, 5 <code>useReducer</code>. On the right, the running app: 6 the <code>&lt;h1&gt;</code>, 7 <code>AddTask</code>, 8 <code>TaskList</code>.</figcaption>
+</figure>
+</div>
+<p>The theory behind the hook is on <a href="../reactjs/reactjs-hook-reducer.html">React JS: useReducer</a>. This lab doesn’t repeat it: it applies it to one small app.</p>
+<section id="what-youll-build" class="level1 page-columns page-full" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> What you’ll build</h1>
+<ul>
+<li><strong>The running app</strong>: <a href="https://gk5nhk.csb.app/" class="external" target="_blank">gk5nhk.csb.app</a> (CodeSandbox <code>todo-tasks-reducer</code>). CodeSandbox shows a warning page first; click <em>Yes, proceed to preview</em>.</li>
+<li><strong>The component tree</strong>: <a href="../images/ifcd0021-26/docs/prague-itinerary-component-tree.html" class="external" target="_blank">Prague itinerary: component tree</a>. Four components, one reducer.</li>
+</ul>
+<p>The app has three files that matter, plus the reducer:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>File</th>
+<th>What it holds</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>App.js</code></td>
+<td><code>TaskApp</code>: the data model, <code>useReducer</code>, the handlers and the view</td>
+</tr>
+<tr class="even">
+<td><code>TaskReducer.js</code></td>
+<td><code>tasksReducer</code>: the only place where <code>tasks</code> change</td>
+</tr>
+<tr class="odd">
+<td><code>AddTask.js</code></td>
+<td>an input and an <strong>Add</strong> button</td>
+</tr>
+<tr class="even">
+<td><code>TaskList.js</code></td>
+<td><code>TaskList</code>, <code>Task</code>, <code>TaskEditing</code> and <code>TaskView</code></td>
+</tr>
+</tbody>
+</table>
+
+<div class="no-row-height column-margin column-container"><div class="">
+<p>Who owns which state:</p>
+<ul>
+<li><code>TaskApp</code>: <code>tasks</code>, through <code>useReducer</code></li>
+<li><code>AddTask</code>: <code>text</code>, through <code>useState</code></li>
+<li><code>Task</code>: <code>isEditing</code>, through <code>useState</code></li>
+</ul>
+<p>Local state stays local. Only the task list goes through the reducer.</p>
+</div></div></section>
+<section id="from-usestate-to-usereducer-in-three-steps" class="level1 page-columns page-full" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> From useState to useReducer in three steps</h1>
+<p>react.dev migrates a component from <code>useState</code> to <code>useReducer</code> in three steps:</p>
+<ol type="1">
+<li><strong>Move</strong> from setting state to dispatching actions.</li>
+<li><strong>Write</strong> a reducer function.</li>
+<li><strong>Use</strong> the reducer from your component.</li>
+</ol>
+<p>The sections below follow the annotated screenshot, from 1 to 5.</p>
+<section id="data-model-1" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="data-model-1"><span class="header-section-number">2.1</span> Data model (1)</h2>
+<p>The seed data sits at the bottom of <code>App.js</code>, outside the component. <code>nextId</code> starts at 3 because ids 0, 1 and 2 are taken.</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>src/App.js</strong></pre>
+</div>
+<div class="sourceCode" id="cb1" data-filename="src/App.js"><pre class="sourceCode numberSource js code-overflow-wrap number-lines code-with-copy"><code class="sourceCode javascript"><span id="cb1-1"><a href="#cb1-1"></a><span class="kw">let</span> nextId <span class="op">=</span> <span class="dv">3</span><span class="op">;</span></span>
+<span id="cb1-2"><a href="#cb1-2"></a></span>
+<span id="cb1-3"><a href="#cb1-3"></a><span class="kw">const</span> initialTasks <span class="op">=</span> [</span>
+<span id="cb1-4"><a href="#cb1-4"></a>  { <span class="dt">id</span><span class="op">:</span> <span class="dv">0</span><span class="op">,</span> <span class="dt">text</span><span class="op">:</span> <span class="st">"Visit Kafka Museum"</span><span class="op">,</span> <span class="dt">done</span><span class="op">:</span> <span class="kw">true</span> }<span class="op">,</span></span>
+<span id="cb1-5"><a href="#cb1-5"></a>  { <span class="dt">id</span><span class="op">:</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">text</span><span class="op">:</span> <span class="st">"Watch a puppet show"</span><span class="op">,</span> <span class="dt">done</span><span class="op">:</span> <span class="kw">false</span> }<span class="op">,</span></span>
+<span id="cb1-6"><a href="#cb1-6"></a>  { <span class="dt">id</span><span class="op">:</span> <span class="dv">2</span><span class="op">,</span> <span class="dt">text</span><span class="op">:</span> <span class="st">"Lennon Wall pic"</span><span class="op">,</span> <span class="dt">done</span><span class="op">:</span> <span class="kw">false</span> }<span class="op">,</span></span>
+<span id="cb1-7"><a href="#cb1-7"></a>]<span class="op">;</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<ul>
+<li>Each task is a plain object: <code>id</code>, <code>text</code>, <code>done</code>.</li>
+<li><code>initialTasks</code> is only the <strong>starting</strong> value. After the first render, React keeps the current <code>tasks</code>.</li>
+</ul>
+</section>
+<section id="reducer-2" class="level2 page-columns page-full" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="reducer-2"><span class="header-section-number">2.2</span> Reducer (2)</h2>
+<p>The reducer is a <strong>pure function</strong>: <code>(tasks, action) =&gt; nextTasks</code>. It has one <code>case</code> per action type.</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>src/TaskReducer.js</strong></pre>
+</div>
+<div class="sourceCode" id="cb2" data-filename="src/TaskReducer.js"><pre class="sourceCode numberSource js code-overflow-wrap number-lines code-with-copy"><code class="sourceCode javascript"><span id="cb2-1"><a href="#cb2-1"></a><span class="im">export</span> <span class="im">default</span> <span class="kw">function</span> <span class="fu">tasksReducer</span>(tasks<span class="op">,</span> action) {</span>
+<span id="cb2-2"><a href="#cb2-2"></a>  <span class="cf">switch</span> (action<span class="op">.</span><span class="at">type</span>) {</span>
+<span id="cb2-3"><a href="#cb2-3"></a>    <span class="cf">case</span> <span class="st">"added"</span><span class="op">:</span> {</span>
+<span id="cb2-4"><a href="#cb2-4"></a>      <span class="cf">return</span> [</span>
+<span id="cb2-5"><a href="#cb2-5"></a>        <span class="op">...</span>tasks<span class="op">,</span></span>
+<span id="cb2-6"><a href="#cb2-6"></a>        {</span>
+<span id="cb2-7"><a href="#cb2-7"></a>          <span class="dt">id</span><span class="op">:</span> action<span class="op">.</span><span class="at">id</span><span class="op">,</span></span>
+<span id="cb2-8"><a href="#cb2-8"></a>          <span class="dt">text</span><span class="op">:</span> action<span class="op">.</span><span class="at">text</span><span class="op">,</span></span>
+<span id="cb2-9"><a href="#cb2-9"></a>          <span class="dt">done</span><span class="op">:</span> <span class="kw">false</span><span class="op">,</span></span>
+<span id="cb2-10"><a href="#cb2-10"></a>        }<span class="op">,</span></span>
+<span id="cb2-11"><a href="#cb2-11"></a>      ]<span class="op">;</span></span>
+<span id="cb2-12"><a href="#cb2-12"></a>    }</span>
+<span id="cb2-13"><a href="#cb2-13"></a>    <span class="cf">case</span> <span class="st">"changed"</span><span class="op">:</span> {</span>
+<span id="cb2-14"><a href="#cb2-14"></a>      <span class="cf">return</span> tasks<span class="op">.</span><span class="fu">map</span>((t) <span class="kw">=&gt;</span> {</span>
+<span id="cb2-15"><a href="#cb2-15"></a>        <span class="cf">if</span> (t<span class="op">.</span><span class="at">id</span> <span class="op">===</span> action<span class="op">.</span><span class="at">task</span><span class="op">.</span><span class="at">id</span>) {</span>
+<span id="cb2-16"><a href="#cb2-16"></a>          <span class="cf">return</span> action<span class="op">.</span><span class="at">task</span><span class="op">;</span></span>
+<span id="cb2-17"><a href="#cb2-17"></a>        } <span class="cf">else</span> {</span>
+<span id="cb2-18"><a href="#cb2-18"></a>          <span class="cf">return</span> t<span class="op">;</span></span>
+<span id="cb2-19"><a href="#cb2-19"></a>        }</span>
+<span id="cb2-20"><a href="#cb2-20"></a>      })<span class="op">;</span></span>
+<span id="cb2-21"><a href="#cb2-21"></a>    }</span>
+<span id="cb2-22"><a href="#cb2-22"></a>    <span class="cf">case</span> <span class="st">"deleted"</span><span class="op">:</span> {</span>
+<span id="cb2-23"><a href="#cb2-23"></a>      <span class="cf">return</span> tasks<span class="op">.</span><span class="fu">filter</span>((t) <span class="kw">=&gt;</span> t<span class="op">.</span><span class="at">id</span> <span class="op">!==</span> action<span class="op">.</span><span class="at">id</span>)<span class="op">;</span></span>
+<span id="cb2-24"><a href="#cb2-24"></a>    }</span>
+<span id="cb2-25"><a href="#cb2-25"></a>    <span class="cf">default</span><span class="op">:</span> {</span>
+<span id="cb2-26"><a href="#cb2-26"></a>      <span class="cf">throw</span> <span class="bu">Error</span>(<span class="st">"Unknown action: "</span> <span class="op">+</span> action<span class="op">.</span><span class="at">type</span>)<span class="op">;</span></span>
+<span id="cb2-27"><a href="#cb2-27"></a>    }</span>
+<span id="cb2-28"><a href="#cb2-28"></a>  }</span>
+<span id="cb2-29"><a href="#cb2-29"></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+
+<div class="no-row-height column-margin column-container"><div class="">
+<p>A reducer runs during rendering, so it must be pure: no requests, no timeouts, no mutations. See <a href="https://react.dev/learn/extracting-state-logic-into-a-reducer#writing-reducers-well" class="external" target="_blank">Writing reducers well</a>.</p>
+</div></div><ul>
+<li><strong><code>added</code></strong>: copy the array with spread and append a new task with <code>done: false</code>.</li>
+<li><strong><code>changed</code></strong>: <code>map</code> the array and replace the task with the same <code>id</code>.</li>
+<li><strong><code>deleted</code></strong>: <code>filter</code> out the task with that <code>id</code>.</li>
+<li><strong><code>default</code></strong>: an unknown <code>type</code> is a bug, so it throws.</li>
+</ul>
+<p>Every case returns a <strong>new</strong> array. We never write <code>tasks.push(...)</code> or <code>task.done = true</code>.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Why <code>switch</code>?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>react.dev notes that using <code>switch</code> inside reducers is a convention. <code>if/else</code> gives the same result, but a <code>switch</code> is easier to scan at a glance. Each <code>case</code> is wrapped in <code>{ }</code> so variables declared in one case don’t clash with another.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="usereducer-5" class="level2" data-number="2.3">
+<h2 data-number="2.3" class="anchored" data-anchor-id="usereducer-5"><span class="header-section-number">2.3</span> useReducer (5)</h2>
+<p>One line in <code>TaskApp</code> replaces <code>useState</code>:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>src/App.js</strong></pre>
+</div>
+<div class="sourceCode" id="cb3" data-filename="src/App.js"><pre class="sourceCode numberSource jsx code-overflow-wrap number-lines code-with-copy"><code class="sourceCode javascriptreact"><span id="cb3-1"><a href="#cb3-1"></a><span class="im">import</span> { useReducer } <span class="im">from</span> <span class="st">"react"</span><span class="op">;</span></span>
+<span id="cb3-2"><a href="#cb3-2"></a><span class="im">import</span> AddTask <span class="im">from</span> <span class="st">"./AddTask.js"</span><span class="op">;</span></span>
+<span id="cb3-3"><a href="#cb3-3"></a><span class="im">import</span> TaskList <span class="im">from</span> <span class="st">"./TaskList.js"</span><span class="op">;</span></span>
+<span id="cb3-4"><a href="#cb3-4"></a><span class="im">import</span> tasksReducer <span class="im">from</span> <span class="st">"./TaskReducer.js"</span><span class="op">;</span></span>
+<span id="cb3-5"><a href="#cb3-5"></a></span>
+<span id="cb3-6"><a href="#cb3-6"></a><span class="im">export</span> <span class="im">default</span> <span class="kw">function</span> <span class="fu">TaskApp</span>() {</span>
+<span id="cb3-7"><a href="#cb3-7"></a>  <span class="kw">const</span> [tasks<span class="op">,</span> dispatch] <span class="op">=</span> <span class="fu">useReducer</span>(tasksReducer<span class="op">,</span> initialTasks)<span class="op">;</span></span>
+<span id="cb3-8"><a href="#cb3-8"></a>  <span class="co">// ...</span></span>
+<span id="cb3-9"><a href="#cb3-9"></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><code>useReducer</code> takes two arguments:</p>
+<ol type="1">
+<li>a reducer function: <code>tasksReducer</code></li>
+<li>an initial state: <code>initialTasks</code></li>
+</ol>
+<p>And it returns two values:</p>
+<ol type="1">
+<li>the current state: <code>tasks</code></li>
+<li>a <code>dispatch</code> function, to send actions to the reducer</li>
+</ol>
+</section>
+<section id="handlers-that-dispatch-4" class="level2" data-number="2.4">
+<h2 data-number="2.4" class="anchored" data-anchor-id="handlers-that-dispatch-4"><span class="header-section-number">2.4</span> Handlers that dispatch (4)</h2>
+<p>The handlers no longer compute the next array. Each one builds an <strong>action</strong> object and calls <code>dispatch</code>.</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>src/App.js</strong></pre>
+</div>
+<div class="sourceCode" id="cb4" data-filename="src/App.js"><pre class="sourceCode numberSource jsx code-overflow-wrap number-lines code-with-copy"><code class="sourceCode javascriptreact"><span id="cb4-1"><a href="#cb4-1"></a>  <span class="kw">function</span> <span class="fu">handleAddTask</span>(text) {</span>
+<span id="cb4-2"><a href="#cb4-2"></a>    <span class="fu">dispatch</span>({</span>
+<span id="cb4-3"><a href="#cb4-3"></a>      <span class="dt">type</span><span class="op">:</span> <span class="st">"added"</span><span class="op">,</span></span>
+<span id="cb4-4"><a href="#cb4-4"></a>      <span class="dt">id</span><span class="op">:</span> nextId<span class="op">++,</span></span>
+<span id="cb4-5"><a href="#cb4-5"></a>      <span class="dt">text</span><span class="op">:</span> text<span class="op">,</span></span>
+<span id="cb4-6"><a href="#cb4-6"></a>    })<span class="op">;</span></span>
+<span id="cb4-7"><a href="#cb4-7"></a>  }</span>
+<span id="cb4-8"><a href="#cb4-8"></a></span>
+<span id="cb4-9"><a href="#cb4-9"></a>  <span class="kw">function</span> <span class="fu">handleChangeTask</span>(task) {</span>
+<span id="cb4-10"><a href="#cb4-10"></a>    <span class="fu">dispatch</span>({</span>
+<span id="cb4-11"><a href="#cb4-11"></a>      <span class="dt">type</span><span class="op">:</span> <span class="st">"changed"</span><span class="op">,</span></span>
+<span id="cb4-12"><a href="#cb4-12"></a>      <span class="dt">task</span><span class="op">:</span> task<span class="op">,</span></span>
+<span id="cb4-13"><a href="#cb4-13"></a>    })<span class="op">;</span></span>
+<span id="cb4-14"><a href="#cb4-14"></a>  }</span>
+<span id="cb4-15"><a href="#cb4-15"></a></span>
+<span id="cb4-16"><a href="#cb4-16"></a>  <span class="kw">function</span> <span class="fu">handleDeleteTask</span>(taskId) {</span>
+<span id="cb4-17"><a href="#cb4-17"></a>    <span class="fu">dispatch</span>({</span>
+<span id="cb4-18"><a href="#cb4-18"></a>      <span class="dt">type</span><span class="op">:</span> <span class="st">"deleted"</span><span class="op">,</span></span>
+<span id="cb4-19"><a href="#cb4-19"></a>      <span class="dt">id</span><span class="op">:</span> taskId<span class="op">,</span></span>
+<span id="cb4-20"><a href="#cb4-20"></a>    })<span class="op">;</span></span>
+<span id="cb4-21"><a href="#cb4-21"></a>  }</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<ul>
+<li>An action is a plain object. By convention it has a string <code>type</code> that says <strong>what happened</strong>, plus the minimal data the reducer needs.</li>
+<li>The handler says <em>what happened</em>. The reducer decides <em>how</em> <code>tasks</code> change.</li>
+<li>For comparison, with <code>useState</code> the same handler wrote the logic itself: <code>setTasks(tasks.filter((t) =&gt; t.id !== taskId))</code>.</li>
+</ul>
+</section>
+<section id="view-3" class="level2" data-number="2.5">
+<h2 data-number="2.5" class="anchored" data-anchor-id="view-3"><span class="header-section-number">2.5</span> View (3)</h2>
+<p>The JSX hasn’t changed from the <code>useState</code> version. <code>TaskApp</code> passes <code>tasks</code> down and the handlers down as callbacks.</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>src/App.js</strong></pre>
+</div>
+<div class="sourceCode" id="cb5" data-filename="src/App.js"><pre class="sourceCode numberSource jsx code-overflow-wrap number-lines code-with-copy"><code class="sourceCode javascriptreact"><span id="cb5-1"><a href="#cb5-1"></a>  <span class="cf">return</span> (</span>
+<span id="cb5-2"><a href="#cb5-2"></a>    <span class="kw">&lt;&gt;</span></span>
+<span id="cb5-3"><a href="#cb5-3"></a>      <span class="kw">&lt;h1&gt;</span>Prague itinerary<span class="kw">&lt;/h1&gt;</span></span>
+<span id="cb5-4"><a href="#cb5-4"></a>      <span class="fu">&lt;AddTask</span> <span class="ot">onAddTask</span><span class="op">=</span><span class="va">{</span>handleAddTask<span class="va">}</span> <span class="fu">/&gt;</span></span>
+<span id="cb5-5"><a href="#cb5-5"></a>      <span class="fu">&lt;TaskList</span></span>
+<span id="cb5-6"><a href="#cb5-6"></a>        <span class="ot">tasks</span><span class="op">=</span><span class="va">{</span>tasks<span class="va">}</span></span>
+<span id="cb5-7"><a href="#cb5-7"></a>        <span class="ot">onChangeTask</span><span class="op">=</span><span class="va">{</span>handleChangeTask<span class="va">}</span></span>
+<span id="cb5-8"><a href="#cb5-8"></a>        <span class="ot">onDeleteTask</span><span class="op">=</span><span class="va">{</span>handleDeleteTask<span class="va">}</span></span>
+<span id="cb5-9"><a href="#cb5-9"></a>      <span class="fu">/&gt;</span></span>
+<span id="cb5-10"><a href="#cb5-10"></a>    <span class="kw">&lt;/&gt;</span></span>
+<span id="cb5-11"><a href="#cb5-11"></a>  )<span class="op">;</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>In the screenshot, these three elements are <strong>6</strong> (<code>&lt;h1&gt;</code>), <strong>7</strong> (<code>AddTask</code>) and <strong>8</strong> (<code>TaskList</code>).</p>
+</section>
+</section>
+<section id="the-child-components" class="level1 page-columns page-full" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> The child components</h1>
+<p>The children don’t know a reducer exists. They receive props and call callbacks.</p>
+<section id="addtask" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="addtask"><span class="header-section-number">3.1</span> AddTask</h2>
+<p><code>AddTask</code> keeps its own <code>text</code> with <code>useState</code>. On <strong>Add</strong>, it clears the input and calls <code>onAddTask(text)</code>.</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>src/AddTask.js</strong></pre>
+</div>
+<div class="sourceCode" id="cb6" data-filename="src/AddTask.js"><pre class="sourceCode numberSource jsx code-overflow-wrap number-lines code-with-copy"><code class="sourceCode javascriptreact"><span id="cb6-1"><a href="#cb6-1"></a><span class="im">import</span> { useState } <span class="im">from</span> <span class="st">'react'</span><span class="op">;</span></span>
+<span id="cb6-2"><a href="#cb6-2"></a></span>
+<span id="cb6-3"><a href="#cb6-3"></a><span class="im">export</span> <span class="im">default</span> <span class="kw">function</span> <span class="fu">AddTask</span>({onAddTask}) {</span>
+<span id="cb6-4"><a href="#cb6-4"></a>  <span class="kw">const</span> [text<span class="op">,</span> setText] <span class="op">=</span> <span class="fu">useState</span>(<span class="st">''</span>)<span class="op">;</span></span>
+<span id="cb6-5"><a href="#cb6-5"></a>  <span class="cf">return</span> (</span>
+<span id="cb6-6"><a href="#cb6-6"></a>    <span class="kw">&lt;&gt;</span></span>
+<span id="cb6-7"><a href="#cb6-7"></a>      <span class="kw">&lt;input</span></span>
+<span id="cb6-8"><a href="#cb6-8"></a>        <span class="ot">placeholder</span><span class="op">=</span><span class="st">"Add task"</span></span>
+<span id="cb6-9"><a href="#cb6-9"></a>        <span class="ot">value</span><span class="op">=</span><span class="va">{</span>text<span class="va">}</span></span>
+<span id="cb6-10"><a href="#cb6-10"></a>        <span class="ot">onChange</span><span class="op">=</span><span class="va">{</span>(e) <span class="kw">=&gt;</span> <span class="fu">setText</span>(e<span class="op">.</span><span class="at">target</span><span class="op">.</span><span class="at">value</span>)<span class="va">}</span></span>
+<span id="cb6-11"><a href="#cb6-11"></a>      <span class="kw">/&gt;</span></span>
+<span id="cb6-12"><a href="#cb6-12"></a>      <span class="kw">&lt;button</span></span>
+<span id="cb6-13"><a href="#cb6-13"></a>        <span class="ot">onClick</span><span class="op">=</span><span class="va">{</span>() <span class="kw">=&gt;</span> {</span>
+<span id="cb6-14"><a href="#cb6-14"></a>          <span class="fu">setText</span>(<span class="st">''</span>)<span class="op">;</span></span>
+<span id="cb6-15"><a href="#cb6-15"></a>          <span class="fu">onAddTask</span>(text)<span class="op">;</span></span>
+<span id="cb6-16"><a href="#cb6-16"></a>        }<span class="va">}</span><span class="kw">&gt;</span></span>
+<span id="cb6-17"><a href="#cb6-17"></a>        Add</span>
+<span id="cb6-18"><a href="#cb6-18"></a>      <span class="kw">&lt;/button&gt;</span></span>
+<span id="cb6-19"><a href="#cb6-19"></a>    <span class="kw">&lt;/&gt;</span></span>
+<span id="cb6-20"><a href="#cb6-20"></a>  )<span class="op">;</span></span>
+<span id="cb6-21"><a href="#cb6-21"></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="tasklist-task-taskediting-and-taskview" class="level2 page-columns page-full" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="tasklist-task-taskediting-and-taskview"><span class="header-section-number">3.2</span> TaskList, Task, TaskEditing and TaskView</h2>
+<p><code>TaskList.js</code> holds four components. Compared with react.dev, the <code>if (isEditing)</code> block is split into two small components.</p>
+
+<div class="no-row-height column-margin column-container"><div class="">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../images/reactjs/prague-itinerary-tasklist-components.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="The four components in TaskList.js"><img src="../images/reactjs/prague-itinerary-tasklist-components.png" class="img-fluid figure-img" style="max-height: 16rem; width: auto; max-width: 100%;" alt="The four components in TaskList.js"></a></p>
+<figcaption>The four components in TaskList.js</figcaption>
+</figure>
+</div>
+</div></div><div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>src/TaskList.js</strong></pre>
+</div>
+<div class="sourceCode" id="cb7" data-filename="src/TaskList.js"><pre class="sourceCode numberSource jsx code-overflow-wrap number-lines code-with-copy"><code class="sourceCode javascriptreact"><span id="cb7-1"><a href="#cb7-1"></a><span class="im">import</span> { useState } <span class="im">from</span> <span class="st">"react"</span><span class="op">;</span></span>
+<span id="cb7-2"><a href="#cb7-2"></a></span>
+<span id="cb7-3"><a href="#cb7-3"></a><span class="im">export</span> <span class="im">default</span> <span class="kw">function</span> <span class="fu">TaskList</span>({ tasks<span class="op">,</span> onChangeTask<span class="op">,</span> onDeleteTask }) {</span>
+<span id="cb7-4"><a href="#cb7-4"></a>  <span class="cf">return</span> (</span>
+<span id="cb7-5"><a href="#cb7-5"></a>    <span class="kw">&lt;ul&gt;</span></span>
+<span id="cb7-6"><a href="#cb7-6"></a>      <span class="va">{</span>tasks<span class="op">.</span><span class="fu">map</span>((task) <span class="kw">=&gt;</span> (</span>
+<span id="cb7-7"><a href="#cb7-7"></a>        <span class="kw">&lt;li</span> <span class="ot">key</span><span class="op">=</span><span class="va">{</span>task<span class="op">.</span><span class="at">id</span><span class="va">}</span><span class="kw">&gt;</span></span>
+<span id="cb7-8"><a href="#cb7-8"></a>          <span class="fu">&lt;Task</span> <span class="ot">task</span><span class="op">=</span><span class="va">{</span>task<span class="va">}</span> <span class="ot">onChange</span><span class="op">=</span><span class="va">{</span>onChangeTask<span class="va">}</span> <span class="ot">onDelete</span><span class="op">=</span><span class="va">{</span>onDeleteTask<span class="va">}</span> <span class="fu">/&gt;</span></span>
+<span id="cb7-9"><a href="#cb7-9"></a>        <span class="kw">&lt;/li&gt;</span></span>
+<span id="cb7-10"><a href="#cb7-10"></a>      ))<span class="va">}</span></span>
+<span id="cb7-11"><a href="#cb7-11"></a>    <span class="kw">&lt;/ul&gt;</span></span>
+<span id="cb7-12"><a href="#cb7-12"></a>  )<span class="op">;</span></span>
+<span id="cb7-13"><a href="#cb7-13"></a>}</span>
+<span id="cb7-14"><a href="#cb7-14"></a></span>
+<span id="cb7-15"><a href="#cb7-15"></a><span class="kw">function</span> <span class="fu">Task</span>({ task<span class="op">,</span> onChange<span class="op">,</span> onDelete }) {</span>
+<span id="cb7-16"><a href="#cb7-16"></a>  <span class="kw">const</span> [isEditing<span class="op">,</span> setIsEditing] <span class="op">=</span> <span class="fu">useState</span>(<span class="kw">false</span>)<span class="op">;</span></span>
+<span id="cb7-17"><a href="#cb7-17"></a></span>
+<span id="cb7-18"><a href="#cb7-18"></a>  <span class="cf">return</span> (</span>
+<span id="cb7-19"><a href="#cb7-19"></a>    <span class="kw">&lt;label&gt;</span></span>
+<span id="cb7-20"><a href="#cb7-20"></a>      <span class="kw">&lt;input</span></span>
+<span id="cb7-21"><a href="#cb7-21"></a>        <span class="ot">type</span><span class="op">=</span><span class="st">"checkbox"</span></span>
+<span id="cb7-22"><a href="#cb7-22"></a>        <span class="ot">checked</span><span class="op">=</span><span class="va">{</span>task<span class="op">.</span><span class="at">done</span><span class="va">}</span></span>
+<span id="cb7-23"><a href="#cb7-23"></a>        <span class="ot">onChange</span><span class="op">=</span><span class="va">{</span>(e) <span class="kw">=&gt;</span> {</span>
+<span id="cb7-24"><a href="#cb7-24"></a>          <span class="fu">onChange</span>({</span>
+<span id="cb7-25"><a href="#cb7-25"></a>            <span class="op">...</span>task<span class="op">,</span></span>
+<span id="cb7-26"><a href="#cb7-26"></a>            <span class="dt">done</span><span class="op">:</span> e<span class="op">.</span><span class="at">target</span><span class="op">.</span><span class="at">checked</span><span class="op">,</span></span>
+<span id="cb7-27"><a href="#cb7-27"></a>          })<span class="op">;</span></span>
+<span id="cb7-28"><a href="#cb7-28"></a>        }<span class="va">}</span></span>
+<span id="cb7-29"><a href="#cb7-29"></a>      <span class="kw">/&gt;</span></span>
+<span id="cb7-30"><a href="#cb7-30"></a>      <span class="va">{</span>isEditing <span class="op">?</span> (</span>
+<span id="cb7-31"><a href="#cb7-31"></a>        <span class="fu">&lt;TaskEditing</span></span>
+<span id="cb7-32"><a href="#cb7-32"></a>          <span class="ot">task</span><span class="op">=</span><span class="va">{</span>task<span class="va">}</span></span>
+<span id="cb7-33"><a href="#cb7-33"></a>          <span class="ot">onChange</span><span class="op">=</span><span class="va">{</span>onChange<span class="va">}</span></span>
+<span id="cb7-34"><a href="#cb7-34"></a>          <span class="ot">onSave</span><span class="op">=</span><span class="va">{</span>() <span class="kw">=&gt;</span> <span class="fu">setIsEditing</span>(<span class="kw">false</span>)<span class="va">}</span></span>
+<span id="cb7-35"><a href="#cb7-35"></a>        <span class="fu">/&gt;</span></span>
+<span id="cb7-36"><a href="#cb7-36"></a>      ) <span class="op">:</span> (</span>
+<span id="cb7-37"><a href="#cb7-37"></a>        <span class="fu">&lt;TaskView</span> <span class="ot">task</span><span class="op">=</span><span class="va">{</span>task<span class="va">}</span> <span class="ot">onEdit</span><span class="op">=</span><span class="va">{</span>() <span class="kw">=&gt;</span> <span class="fu">setIsEditing</span>(<span class="kw">true</span>)<span class="va">}</span> <span class="fu">/&gt;</span></span>
+<span id="cb7-38"><a href="#cb7-38"></a>      )<span class="va">}</span></span>
+<span id="cb7-39"><a href="#cb7-39"></a>      <span class="kw">&lt;button</span> <span class="ot">onClick</span><span class="op">=</span><span class="va">{</span>() <span class="kw">=&gt;</span> <span class="fu">onDelete</span>(task<span class="op">.</span><span class="at">id</span>)<span class="va">}</span><span class="kw">&gt;</span>Delete<span class="kw">&lt;/button&gt;</span></span>
+<span id="cb7-40"><a href="#cb7-40"></a>    <span class="kw">&lt;/label&gt;</span></span>
+<span id="cb7-41"><a href="#cb7-41"></a>  )<span class="op">;</span></span>
+<span id="cb7-42"><a href="#cb7-42"></a>}</span>
+<span id="cb7-43"><a href="#cb7-43"></a></span>
+<span id="cb7-44"><a href="#cb7-44"></a><span class="kw">function</span> <span class="fu">TaskEditing</span>({ task<span class="op">,</span> onChange<span class="op">,</span> onSave }) {</span>
+<span id="cb7-45"><a href="#cb7-45"></a>  <span class="cf">return</span> (</span>
+<span id="cb7-46"><a href="#cb7-46"></a>    <span class="kw">&lt;&gt;</span></span>
+<span id="cb7-47"><a href="#cb7-47"></a>      <span class="kw">&lt;input</span></span>
+<span id="cb7-48"><a href="#cb7-48"></a>        <span class="ot">value</span><span class="op">=</span><span class="va">{</span>task<span class="op">.</span><span class="at">text</span><span class="va">}</span></span>
+<span id="cb7-49"><a href="#cb7-49"></a>        <span class="ot">onChange</span><span class="op">=</span><span class="va">{</span>(e) <span class="kw">=&gt;</span> {</span>
+<span id="cb7-50"><a href="#cb7-50"></a>          <span class="fu">onChange</span>({</span>
+<span id="cb7-51"><a href="#cb7-51"></a>            <span class="op">...</span>task<span class="op">,</span></span>
+<span id="cb7-52"><a href="#cb7-52"></a>            <span class="dt">text</span><span class="op">:</span> e<span class="op">.</span><span class="at">target</span><span class="op">.</span><span class="at">value</span><span class="op">,</span></span>
+<span id="cb7-53"><a href="#cb7-53"></a>          })<span class="op">;</span></span>
+<span id="cb7-54"><a href="#cb7-54"></a>        }<span class="va">}</span></span>
+<span id="cb7-55"><a href="#cb7-55"></a>      <span class="kw">/&gt;</span></span>
+<span id="cb7-56"><a href="#cb7-56"></a>      <span class="kw">&lt;button</span> <span class="ot">onClick</span><span class="op">=</span><span class="va">{</span>onSave<span class="va">}</span><span class="kw">&gt;</span>Save<span class="kw">&lt;/button&gt;</span></span>
+<span id="cb7-57"><a href="#cb7-57"></a>    <span class="kw">&lt;/&gt;</span></span>
+<span id="cb7-58"><a href="#cb7-58"></a>  )<span class="op">;</span></span>
+<span id="cb7-59"><a href="#cb7-59"></a>}</span>
+<span id="cb7-60"><a href="#cb7-60"></a></span>
+<span id="cb7-61"><a href="#cb7-61"></a><span class="kw">function</span> <span class="fu">TaskView</span>({ task<span class="op">,</span> onEdit }) {</span>
+<span id="cb7-62"><a href="#cb7-62"></a>  <span class="cf">return</span> (</span>
+<span id="cb7-63"><a href="#cb7-63"></a>    <span class="kw">&lt;&gt;</span></span>
+<span id="cb7-64"><a href="#cb7-64"></a>      <span class="va">{</span>task<span class="op">.</span><span class="at">text</span><span class="va">}</span></span>
+<span id="cb7-65"><a href="#cb7-65"></a>      <span class="kw">&lt;button</span> <span class="ot">onClick</span><span class="op">=</span><span class="va">{</span>onEdit<span class="va">}</span><span class="kw">&gt;</span>Edit<span class="kw">&lt;/button&gt;</span></span>
+<span id="cb7-66"><a href="#cb7-66"></a>    <span class="kw">&lt;/&gt;</span></span>
+<span id="cb7-67"><a href="#cb7-67"></a>  )<span class="op">;</span></span>
+<span id="cb7-68"><a href="#cb7-68"></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<ul>
+<li><strong><code>TaskList</code></strong> maps <code>tasks</code> to <code>&lt;li&gt;</code>, with <code>key={task.id}</code>.</li>
+<li><strong><code>Task</code></strong> owns <code>isEditing</code> and chooses between editing and viewing.</li>
+<li><strong><code>TaskEditing</code></strong> shows an input and <strong>Save</strong>. Every keystroke calls <code>onChange</code> with a copy of the task.</li>
+<li><strong><code>TaskView</code></strong> shows the text and <strong>Edit</strong>.</li>
+<li>The checkbox and the text input both call the same <code>onChange</code>, which ends up as one <code>changed</code> action.</li>
+</ul>
+</section>
+</section>
+<section id="data-flow" class="level1 page-columns page-full" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> Data flow</h1>
+
+<div class="no-row-height column-margin column-container"><div class="">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../images/reactjs/prague-itinerary-reducer-flow.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="The useReducer loop: dispatch sends an action, useReducer calls reducer() with the state, action.type picks the branch, and the result becomes the new State."><img src="../images/reactjs/prague-itinerary-reducer-flow.png" class="img-fluid figure-img" style="max-height: 16rem; width: auto; max-width: 100%;" alt="The useReducer loop: dispatch sends an action, useReducer calls reducer() with the state, action.type picks the branch, and the result becomes the new State."></a></p>
+<figcaption>The useReducer loop: <code>dispatch</code> sends an action, <code>useReducer</code> calls <code>reducer()</code> with the state, <code>action.type</code> picks the branch, and the result becomes the new State.</figcaption>
+</figure>
+</div>
+</div></div><p>The diagram in the margin is the general loop. Its two branches say <em>Increment</em> and <em>decrement</em>; in this app they are <code>added</code>, <code>changed</code> and <code>deleted</code>.</p>
+<p>What happens when you tick <strong>Watch a puppet show</strong>:</p>
+<ol type="1">
+<li><code>Task</code>: the checkbox <code>onChange</code> calls <code>onChange({ ...task, done: true })</code>.</li>
+<li><code>TaskApp</code>: <code>handleChangeTask(task)</code> runs.</li>
+<li><code>dispatch({ type: "changed", task })</code>.</li>
+<li>React calls <code>tasksReducer(tasks, action)</code>, which returns a <strong>new</strong> array.</li>
+<li>React re-renders <code>TaskApp</code>, then <code>TaskList</code>, then each <code>Task</code>.</li>
+</ol>
+</section>
+<section id="usestate-or-usereducer" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> useState or useReducer?</h1>
+<p>react.dev compares both on five points:</p>
+<ul>
+<li><strong>Code size</strong>: <code>useState</code> needs less code up front. <code>useReducer</code> can cut code when many handlers update state in a similar way.</li>
+<li><strong>Readability</strong>: <code>useState</code> is easy while updates are simple. <code>useReducer</code> separates <em>how</em> the state changes from <em>what happened</em>.</li>
+<li><strong>Debugging</strong>: a <code>console.log</code> in the reducer shows every update and the action that caused it.</li>
+<li><strong>Testing</strong>: the reducer is a pure function, so you can export it and test it on its own.</li>
+<li><strong>Personal preference</strong>: both are equivalent, and you can convert back and forth.</li>
+</ul>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Immer
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>If you prefer to write updates in a mutating style (<code>push</code>, <code>arr[i] = ...</code>), react.dev shows <code>useImmerReducer</code> from the <a href="https://github.com/immerjs/use-immer#useimmerreducer" class="external" target="_blank">use-immer</a> library. It’s optional, and this lab doesn’t use it.</p>
+</div>
+</div>
+<div class="summary">
+<p>📘 <strong>What to remember</strong></p>
+<ul>
+<li>All task state lives in <code>TaskApp</code>, behind <code>useReducer(tasksReducer, initialTasks)</code>.</li>
+<li>Handlers <strong>dispatch actions</strong>: <code>{ type: "added" | "changed" | "deleted", ... }</code>.</li>
+<li><code>tasksReducer</code> is <strong>pure</strong> and returns a new array every time.</li>
+<li>Children get props and callbacks. They never see the reducer.</li>
+<li><code>AddTask.text</code> and <code>Task.isEditing</code> are local UI state, so they stay in <code>useState</code>.</li>
+</ul>
+</div>
+</section>
+<section id="exercises-proposals" class="level1" data-number="6">
+<h1 data-number="6"><span class="header-section-number">6</span> Exercises (proposals)</h1>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Warning
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>These are <strong>proposals</strong> for students. They are <strong>not</strong> in the sandbox.</p>
+</div>
+</div>
+<ol type="1">
+<li><strong>Log every action</strong>: add a <code>console.log(action)</code> at the top of <code>tasksReducer</code>, then add, edit, tick and delete a task. Read the log back.</li>
+<li><strong>Clear completed</strong>: add a <strong>Clear done</strong> button and a new action type (for example <code>cleared_done</code>) that removes every task with <code>done: true</code>.</li>
+<li><strong>Counter</strong>: show “2 of 3 to do” under the title, derived from <code>tasks</code>, without new state.</li>
+<li><strong>Ignore empty tasks</strong>: don’t add a task when the text is empty. Decide where that check belongs: in <code>AddTask</code>, in the handler or in the reducer.</li>
+<li><strong>Test the reducer</strong>: <code>tasksReducer</code> is already exported from its own file. Write a test that checks the <code>deleted</code> case.</li>
+<li><strong>Go further</strong>: share <code>tasks</code> and <code>dispatch</code> through context instead of props, as in <a href="../reactjs/rjslab8-2.html">Lab#RE08-2</a>.</li>
+</ol>
+</section>
+<section id="references" class="level1" data-number="7">
+<h1 data-number="7"><span class="header-section-number">7</span> References</h1>
+<ul>
+<li><a href="../reactjs/reactjs-hook-reducer.html">React JS: useReducer</a></li>
+<li><a href="../reactjs/reactjs-hook-state.html">React JS: useState</a></li>
+<li><a href="../reactjs/rjslab8-2.html">Lab#RE08-2: Cart Shopping Context with useReducer</a></li>
+<li><a href="../images/ifcd0021-26/docs/prague-itinerary-component-tree.html" class="external" target="_blank">Prague itinerary: component tree</a></li>
+<li><a href="https://react.dev/learn/extracting-state-logic-into-a-reducer" class="external" target="_blank">Extracting State Logic into a Reducer</a></li>
+<li><a href="https://react.dev/reference/react/useReducer" class="external" target="_blank"><code>useReducer</code></a></li>
+<li>CodeSandbox: <a href="https://gk5nhk.csb.app/" class="external" target="_blank">gk5nhk.csb.app</a></li>
+</ul>
+
+
+</section>
+
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const disableStylesheet = (stylesheets) => {
+    for (let i=0; i < stylesheets.length; i++) {
+      const stylesheet = stylesheets[i];
+      stylesheet.rel = 'prefetch';
+    }
+  }
+  const enableStylesheet = (stylesheets) => {
+    for (let i=0; i < stylesheets.length; i++) {
+      const stylesheet = stylesheets[i];
+      stylesheet.rel = 'stylesheet';
+    }
+  }
+  const manageTransitions = (selector, allowTransitions) => {
+    const els = window.document.querySelectorAll(selector);
+    for (let i=0; i < els.length; i++) {
+      const el = els[i];
+      if (allowTransitions) {
+        el.classList.remove('notransition');
+      } else {
+        el.classList.add('notransition');
+      }
+    }
+  }
+  const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+    const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+    const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+    let newTheme = '';
+    if(darkModeDefault) {
+      newTheme = isAlternate ? baseTheme : alternateTheme;
+    } else {
+      newTheme = isAlternate ? alternateTheme : baseTheme;
+    }
+    const changeGiscusTheme = () => {
+      // From: https://github.com/giscus/giscus/issues/336
+      const sendMessage = (message) => {
+        const iframe = document.querySelector('iframe.giscus-frame');
+        if (!iframe) return;
+        iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+      }
+      sendMessage({
+        setConfig: {
+          theme: newTheme
+        }
+      });
+    }
+    const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+    if (isGiscussLoaded) {
+      changeGiscusTheme();
+    }
+  }
+  const toggleColorMode = (alternate) => {
+    // Switch the stylesheets
+    const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+    manageTransitions('#quarto-margin-sidebar .nav-link', false);
+    if (alternate) {
+      enableStylesheet(alternateStylesheets);
+      for (const sheetNode of alternateStylesheets) {
+        if (sheetNode.id === "quarto-bootstrap") {
+          toggleBodyColorMode(sheetNode);
+        }
+      }
+    } else {
+      disableStylesheet(alternateStylesheets);
+      toggleBodyColorPrimary();
+    }
+    manageTransitions('#quarto-margin-sidebar .nav-link', true);
+    // Switch the toggles
+    const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+    for (let i=0; i < toggles.length; i++) {
+      const toggle = toggles[i];
+      if (toggle) {
+        if (alternate) {
+          toggle.classList.add("alternate");     
+        } else {
+          toggle.classList.remove("alternate");
+        }
+      }
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455)
+    if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+      manageTransitions("body", false);
+      window.scrollTo(0, 1);
+      setTimeout(() => {
+        window.scrollTo(0, 0);
+        manageTransitions("body", true);
+      }, 40);  
+    }
+  }
+  const isFileUrl = () => { 
+    return window.location.protocol === 'file:';
+  }
+  const hasAlternateSentinel = () => {  
+    let styleSentinel = getColorSchemeSentinel();
+    if (styleSentinel !== null) {
+      return styleSentinel === "alternate";
+    } else {
+      return false;
+    }
+  }
+  const setStyleSentinel = (alternate) => {
+    const value = alternate ? "alternate" : "default";
+    if (!isFileUrl()) {
+      window.localStorage.setItem("quarto-color-scheme", value);
+    } else {
+      localAlternateSentinel = value;
+    }
+  }
+  const getColorSchemeSentinel = () => {
+    if (!isFileUrl()) {
+      const storageValue = window.localStorage.getItem("quarto-color-scheme");
+      return storageValue != null ? storageValue : localAlternateSentinel;
+    } else {
+      return localAlternateSentinel;
+    }
+  }
+  const darkModeDefault = false;
+  let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+  // Dark / light mode switch
+  window.quartoToggleColorScheme = () => {
+    // Read the current dark / light value 
+    let toAlternate = !hasAlternateSentinel();
+    toggleColorMode(toAlternate);
+    setStyleSentinel(toAlternate);
+    toggleGiscusIfUsed(toAlternate, darkModeDefault);
+  };
+  // Ensure there is a toggle, if there isn't float one in the top right
+  if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+    const a = window.document.createElement('a');
+    a.classList.add('top-right');
+    a.classList.add('quarto-color-scheme-toggle');
+    a.href = "";
+    a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+    const i = window.document.createElement("i");
+    i.classList.add('bi');
+    a.appendChild(i);
+    window.document.body.appendChild(a);
+  }
+  // Switch to dark mode if need be
+  if (hasAlternateSentinel()) {
+    toggleColorMode(true);
+  } else {
+    toggleColorMode(false);
+  }
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    // For code content inside modals, clipBoardJS needs to be initialized with a container option
+    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp('/' + window.location.host + '/');
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      // TODO in 1.5, we should make sure this works without a callout special case
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p><a href="https://creativecommons.org/licenses/by/4.0/">Attribution 4.0 International (CC BY 4.0)</a></p>
+</div>   
+    <div class="nav-footer-center">
+<p>Topics: <a href="../linux/linux-what-basics.html">Linux</a> · <a href="../devops/devops-what-intro.html">DevOps</a> · <a href="../markup/markup-lang-intro.html">MarkUp</a> · <a href="../javase/se-what-basics.html">Java SE</a> · <a href="../springboot/boot-what-basics.html">Spring Boot</a> · <a href="../reactjs/reactjs-what-principles.html">React</a> · <a href="../scrum/scrum-what-concepts.html">SCRUM</a> · <a href="../learning/learning-vocab-general.html">Learning</a> · <a href="../learning/learning-listing-card-books.html">Books</a> · If you want to go far, walk slow / We love dukkha</p>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/Albertprofe/wiki/edit/master/reactjs/rjslab9-1.qmd" target="_blank" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/Albertprofe/wiki/issues/new" target="_blank" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/AlbertProfe/">
+      <i class="bi bi-github" role="img">
+</i> 
+    </a>
+  </li>  
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://twitter.com/">
+      <i class="bi bi-twitter" role="img">
+</i> 
+    </a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>
